@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "BidPlaced",
+  "namespace": "com.example.auction.events",
+  "fields": [
+    {"name":"bidId","type":"string"},
+    {"name":"auctionId","type":"string"},
+    {"name":"bidderId","type":"string"},
+    {"name":"amount","type":"string"},
+    {"name":"placedAt","type":"string"},
+    {"name":"idempotencyKey","type":"string"}
+  ]
+}
+

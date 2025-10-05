@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "AuctionFinished",
+  "namespace": "com.example.auction.events",
+  "fields": [
+    {"name":"auctionId","type":"string"},
+    {"name":"winnerId","type":["null","string"],"default":null},
+    {"name":"finalPrice","type":["null","string"],"default":null},
+    {"name":"finishedAt","type":"string"}
+  ]
+}
+

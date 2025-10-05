@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "BidAccepted",
+  "namespace": "com.example.auction.events",
+  "fields": [
+    {"name":"bidId","type":"string"},
+    {"name":"auctionId","type":"string"},
+    {"name":"amount","type":"string"},
+    {"name":"isLeading","type":"boolean"},
+    {"name":"outbidUserId","type":["null","string"],"default":null}
+  ]
+}
+

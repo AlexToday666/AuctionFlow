@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "BidRejected",
+  "namespace": "com.example.auction.events",
+  "fields": [
+    {"name":"bidId","type":"string"},
+    {"name":"auctionId","type":"string"},
+    {"name":"reason","type":"string"}
+  ]
+}
+

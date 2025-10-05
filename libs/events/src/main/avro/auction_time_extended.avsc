@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "AuctionTimeExtended",
+  "namespace": "com.example.auction.events",
+  "fields": [
+    {"name":"auctionId","type":"string"},
+    {"name":"oldEndAt","type":"string"},
+    {"name":"newEndAt","type":"string"},
+    {"name":"reason","type":"string"}
+  ]
+}
+

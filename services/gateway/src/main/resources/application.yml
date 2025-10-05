@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          "[/**]":
+            allowedOrigins: "*"
+            allowedMethods: "GET,POST,PUT,DELETE,OPTIONS"
+            allowedHeaders: "*"
+      default-filters:
+        - PreserveHostHeader
+      routes:
+        - id: bidding
+          uri: http://bidding-service:8083
+          predicates:
+            - Path=/bidding/**, /auctions/*/bids
+        - id: read-model
+          uri: http://read-model-service:8081
+          predicates:
+            - Path=/auctions/**
+            - Method=GET
+        - id: notification
+          uri: http://notification-service:8084
+          predicates:
+            - Path=/auctions/*/stream
+        - id: auction
+          uri: http://auction-service:8082
+          predicates:
+            - Path=/internal/auctions/**, /auctions/**
+            - Method=POST,PUT
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,prometheus"
+
+  endpoint:
+    health:
+      show-details: when_authorized
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH_ISSUER_URL:http://keycloak:8080/realms/auction}

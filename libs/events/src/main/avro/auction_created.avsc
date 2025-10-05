@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "AuctionCreated",
+  "namespace": "com.example.auction.events",
+  "fields": [
+    {"name":"auctionId","type":"string"},
+    {"name":"sellerId","type":"string"},
+    {"name":"title","type":"string"},
+    {"name":"startAt","type":"string"},
+    {"name":"endAt","type":"string"},
+    {"name":"startPrice","type":"string"},
+    {"name":"step","type":"string"},
+    {"name":"currency","type":"string"}
+  ]
+}
+
